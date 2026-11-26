@@ -24,3 +24,25 @@ def main():
 
 if __name__ == "__main__":
     main()
+"""Copy the joke line to the requested output file."""
+
+import os
+from pathlib import Path
+
+
+def main():
+    """Read line.txt as bytes and write it to the output location."""
+    script_dir = Path(__file__).resolve().parent
+    source = script_dir / "line.txt"
+    try:
+        os.makedirs("/output", exist_ok=True)
+        destination = Path("/output/entry.txt")
+    except OSError:
+        fallback = script_dir / "output"
+        os.makedirs(fallback, exist_ok=True)
+        destination = fallback / "entry.txt"
+    destination.write_bytes(source.read_bytes())
+
+
+if __name__ == "__main__":
+    main()
