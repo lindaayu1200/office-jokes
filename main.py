@@ -31,7 +31,7 @@ from pathlib import Path
 
 
 def main():
-    """Read line.txt as bytes and write it to the output location."""
+    """Write the joke bytes from line.txt to the output location."""
     script_dir = Path(__file__).resolve().parent
     source = script_dir / "line.txt"
     try:
